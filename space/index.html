@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud cost forecaster: budget ranges</title>
+<style>
+body{margin:0;min-height:100vh;font:16px/1.5 system-ui,sans-serif;color:#eef2ff;background:radial-gradient(circle at 20% 10%,#6d5dfc 0,transparent 40%),radial-gradient(circle at 80% 30%,#14b8a6 0,transparent 35%),#0b1020}
+main{max-width:980px;margin:0 auto;padding:28px 16px 56px}h1{margin:0 0 6px}p{color:#c7cdee}
+.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:7px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
+.bar{position:relative;height:14px;background:rgba(255,255,255,.08);border-radius:7px}.rng{position:absolute;height:14px;border-radius:7px;background:linear-gradient(90deg,#6d5dfc,#14b8a6);opacity:.75}
+.med{position:absolute;width:3px;height:20px;top:-3px;background:#fff}.act{position:absolute;width:10px;height:10px;top:2px;border-radius:5px;background:#fbbf24}
+</style></head><body><main>
+<h1>Next month's cloud budget, as ranges</h1>
+<p>Quantile LightGBM forecasts per service, reconciled with MinT so teams add up to the company. <b>Synthetic billing data.</b></p>
+<div class="glass"><h2 id="mh">Budget report</h2><table><thead><tr><th>series</th><th>low</th><th>median</th><th>high</th><th>actual</th><th style="width:34%">range (white = median, amber = actual)</th></tr></thead><tbody id="b"></tbody></table></div>
+<div class="glass"><h2>Six-month rolling backtest</h2><table><thead><tr><th>method</th><th>pinball (rel.)</th><th>90% coverage</th><th>width (rel.)</th></tr></thead><tbody id="s"></tbody></table>
+<p id="imp"></p><p>Code and report: <a style="color:#a5b4fc" href="https://github.com/sanjana-singamsetty/cloud-cost-forecaster">github.com/sanjana-singamsetty/cloud-cost-forecaster</a></p></div>
+</main><script>
+(async()=>{const D=await (await fetch("data.json")).json(),fm=x=>"$"+Math.round(x).toLocaleString();
+document.getElementById("mh").textContent=`Budget report for ${D.budget.month} (forecast made ${D.budget.origin})`;
+document.getElementById("b").innerHTML=D.budget.rows.map(r=>{const lo=r.low*0.9,hi=r.high*1.05,p=x=>(100*(x-lo)/(hi-lo)).toFixed(1)+"%";
+return `<tr><td>${r.series}</td><td>${fm(r.low)}</td><td>${fm(r.median_mint)}</td><td>${fm(r.high)}</td><td>${fm(r.actual)}</td><td><div class="bar"><div class="rng" style="left:${p(r.low)};width:calc(${p(r.high)} - ${p(r.low)})"></div><div class="med" style="left:${p(r.median_mint)}"></div><div class="act" style="left:${p(r.actual)}"></div></div></td></tr>`}).join("");
+const n={naive:"Naive",seasonal_naive:"Seasonal naive",lightgbm_quantile:"LightGBM quantile"};
+document.getElementById("s").innerHTML=Object.entries(D.summary).map(([k,v])=>`<tr><td>${n[k]}</td><td>${v.pinball_rel.toFixed(4)}</td><td>${v.coverage90.toFixed(3)}</td><td>${v.width90_rel.toFixed(3)}</td></tr>`).join("");
+document.getElementById("imp").textContent=`Pinball loss ${D.improvement.toFixed(1)}% lower than seasonal naive across origins ${D.origins.join(", ")}.`;})();
+</script></body></html>

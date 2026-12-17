@@ -1,0 +1,297 @@
+{
+ "data": {
+  "series": 19,
+  "leaves": 14,
+  "days": 730,
+  "start": "2024-07-01",
+  "end": "2026-06-30",
+  "one_off_detection": {
+   "true": 12,
+   "flagged": 25,
+   "hits": 12
+  }
+ },
+ "origins": [
+  "2025-12-31",
+  "2026-01-31",
+  "2026-02-28",
+  "2026-03-31",
+  "2026-04-30",
+  "2026-05-31"
+ ],
+ "summary": {
+  "lightgbm_quantile": {
+   "company": {
+    "pinball_rel": 0.007501277583883463,
+    "coverage90": 0.7999999999999999,
+    "width90_rel": 0.10102652042754079,
+    "mae_rel": 0.027583972127515576,
+    "month_total_in_range": 1.0
+   },
+   "service": {
+    "pinball_rel": 0.018612439741144467,
+    "coverage90": 0.878968253968254,
+    "width90_rel": 0.2896260281242306,
+    "mae_rel": 0.07218650712246581,
+    "month_total_in_range": 1.0
+   },
+   "team": {
+    "pinball_rel": 0.01340277529650949,
+    "coverage90": 0.8249999999999998,
+    "width90_rel": 0.19328554663380082,
+    "mae_rel": 0.05068354621607574,
+    "month_total_in_range": 1.0
+   },
+   "all": {
+    "pinball_rel": 0.01693087027083916,
+    "coverage90": 0.863450292397661,
+    "width90_rel": 0.25941753161589326,
+    "mae_rel": 0.06531206614243894,
+    "month_total_in_range": 1.0
+   }
+  },
+  "naive": {
+   "company": {
+    "pinball_rel": 0.025676846190440306,
+    "coverage90": 0.7888888888888889,
+    "width90_rel": 0.40010837188408105,
+    "mae_rel": 0.0978747575676062,
+    "month_total_in_range": 1.0
+   },
+   "service": {
+    "pinball_rel": 0.04044577630915615,
+    "coverage90": 0.8392857142857146,
+    "width90_rel": 0.6357020551133281,
+    "mae_rel": 0.15880869770513947,
+    "month_total_in_range": 0.9642857142857143
+   },
+   "team": {
+    "pinball_rel": 0.03480937524121346,
+    "coverage90": 0.8541666666666666,
+    "width90_rel": 0.5626477464784059,
+    "mae_rel": 0.1366487451060257,
+    "month_total_in_range": 0.9583333333333334
+   },
+   "all": {
+    "pinball_rel": 0.038481853446498945,
+    "coverage90": 0.8397660818713452,
+    "width90_rel": 0.6079225331254893,
+    "mae_rel": 0.15093639504545592,
+    "month_total_in_range": 0.9649122807017544
+   }
+  },
+  "recon_base": {
+   "company": {
+    "mae_rel": 0.027583972127515576
+   },
+   "service": {
+    "mae_rel": 0.07218650712246581
+   },
+   "team": {
+    "mae_rel": 0.05068354621607574
+   },
+   "all": {
+    "mae_rel": 0.06531206614243894
+   }
+  },
+  "recon_bottom_up": {
+   "company": {
+    "mae_rel": 0.027370589178665732
+   },
+   "service": {
+    "mae_rel": 0.07218650712246581
+   },
+   "team": {
+    "mae_rel": 0.052158342312891494
+   },
+   "all": {
+    "mae_rel": 0.06561131884972383
+   }
+  },
+  "recon_mint_shrink": {
+   "company": {
+    "mae_rel": 0.02627956912067912
+   },
+   "service": {
+    "mae_rel": 0.07163998387974897
+   },
+   "team": {
+    "mae_rel": 0.05064330222578592
+   },
+   "all": {
+    "mae_rel": 0.06483223959685834
+   }
+  },
+  "seasonal_naive": {
+   "company": {
+    "pinball_rel": 0.011405074189339351,
+    "coverage90": 0.85,
+    "width90_rel": 0.1567429490357292,
+    "mae_rel": 0.04314906842967547,
+    "month_total_in_range": 1.0
+   },
+   "service": {
+    "pinball_rel": 0.025457546166875837,
+    "coverage90": 0.8638888888888888,
+    "width90_rel": 0.38679565544898586,
+    "mae_rel": 0.09969538361725247,
+    "month_total_in_range": 1.0
+   },
+   "team": {
+    "pinball_rel": 0.018293567876978337,
+    "coverage90": 0.8555555555555556,
+    "width90_rel": 0.2707329073847467,
+    "mae_rel": 0.07090526110746792,
+    "month_total_in_range": 1.0
+   },
+   "all": {
+    "pinball_rel": 0.023209736422816544,
+    "coverage90": 0.8614035087719298,
+    "width90_rel": 0.3502533555189746,
+    "mae_rel": 0.09065818334216216,
+    "month_total_in_range": 1.0
+   }
+  }
+ },
+ "coherence": [
+  {
+   "origin": "2025-12-31",
+   "method": "base",
+   "max_abs_gap": 1313.5488069919156
+  },
+  {
+   "origin": "2025-12-31",
+   "method": "bottom_up",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2025-12-31",
+   "method": "mint_shrink",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2026-01-31",
+   "method": "base",
+   "max_abs_gap": 1030.5530628646811
+  },
+  {
+   "origin": "2026-01-31",
+   "method": "bottom_up",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2026-01-31",
+   "method": "mint_shrink",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2026-02-28",
+   "method": "base",
+   "max_abs_gap": 1285.9512267639275
+  },
+  {
+   "origin": "2026-02-28",
+   "method": "bottom_up",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2026-02-28",
+   "method": "mint_shrink",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2026-03-31",
+   "method": "base",
+   "max_abs_gap": 1793.8255134815336
+  },
+  {
+   "origin": "2026-03-31",
+   "method": "bottom_up",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2026-03-31",
+   "method": "mint_shrink",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2026-04-30",
+   "method": "base",
+   "max_abs_gap": 1830.4062792399927
+  },
+  {
+   "origin": "2026-04-30",
+   "method": "bottom_up",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2026-04-30",
+   "method": "mint_shrink",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2026-05-31",
+   "method": "base",
+   "max_abs_gap": 1149.9774795905396
+  },
+  {
+   "origin": "2026-05-31",
+   "method": "bottom_up",
+   "max_abs_gap": 0.0
+  },
+  {
+   "origin": "2026-05-31",
+   "method": "mint_shrink",
+   "max_abs_gap": 0.0
+  }
+ ],
+ "budget_report": {
+  "origin": "2026-05-31",
+  "month": "2026-06",
+  "lambda": 0.4199831886131603,
+  "rows": [
+   {
+    "series": "total",
+    "level": "company",
+    "median_mint": 1405826.076688921,
+    "low": 1337811.410625901,
+    "high": 1483321.4399920555,
+    "actual": 1406578.4853799539
+   },
+   {
+    "series": "data",
+    "level": "team",
+    "median_mint": 256608.359574059,
+    "low": 229988.4334878448,
+    "high": 287158.2943648954,
+    "actual": 266048.3417358581
+   },
+   {
+    "series": "ml",
+    "level": "team",
+    "median_mint": 312571.50663602806,
+    "low": 273887.95835716906,
+    "high": 342043.37680081936,
+    "actual": 311202.0667221731
+   },
+   {
+    "series": "platform",
+    "level": "team",
+    "median_mint": 461853.1259053532,
+    "low": 430267.48506733275,
+    "high": 506911.14841877355,
+    "actual": 461846.49099648086
+   },
+   {
+    "series": "web",
+    "level": "team",
+    "median_mint": 374793.0845734806,
+    "low": 347098.2097961808,
+    "high": 403834.6872819679,
+    "actual": 367481.5859254416
+   }
+  ]
+ },
+ "runtime_sec": 74.7,
+ "pinball_improvement_vs_seasonal_naive_pct": 27.052724932304212
+}
